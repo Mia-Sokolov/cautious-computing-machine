@@ -1156,3 +1156,95 @@ Symbol	Purpose
 <	Supplies file contents as command input
 
 Key takeaway: Pipes connect commands, while redirection controls how information moves between commands and files.
+Lesson 13: Terminal Networking
+
+1. Networks
+
+A network is a group of connected devices that communicate and exchange information. Connections can be wired (Ethernet) or wireless (Wi-Fi).
+
+2. Network Interfaces
+
+A network interface allows a device to send and receive information over a network.
+
+* lo: Loopback; communication with the same computer.
+* eth0: Interface for communicating with other devices; can be virtual.
+* 127.0.0.1: IPv4 loopback address.
+* ::1: IPv6 loopback address.
+
+Command: ip addr – Displays network interfaces and IP addresses.
+
+3. IP Addresses
+
+An IP address identifies a device or network interface so information reaches the correct destination.
+
+Private IP: Used inside private networks.
+
+Private IPv4 ranges:
+
+* 10.0.0.0/8
+* 172.16.0.0/12
+* 192.168.0.0/16
+
+Public IP: A publicly routable address used for internet communication.
+
+NAT (Network Address Translation): Allows private IP devices to communicate over the internet through a public-facing router connection.
+
+4. Routing
+
+Routing is the process of deciding where network traffic should go.
+
+* Router: Directs traffic between networks.
+* Default gateway: Next device used to reach destinations outside the local network when no more specific route matches.
+* Routing table: Instructions that tell a computer where to send traffic.
+
+Command: ip route – Displays the routing table.
+
+Example: default via 192.168.1.1 dev eth0
+
+* default: Default route.
+* 192.168.1.1: Gateway.
+* eth0: Network interface.
+
+Devices on the same local network can communicate locally without using the default gateway.
+
+5. Ports
+
+A port is a logical communication endpoint that directs network traffic to the correct application or service.
+
+Example: 192.168.1.10:22
+
+* IP address identifies the device.
+* Port 22 identifies the SSH service.
+
+Common ports:
+
+* 22: SSH
+* 80: HTTP
+* 443: HTTPS
+* 53: DNS
+
+LISTEN: A service is waiting for incoming connections.
+
+Command: ss -tuln – Displays listening TCP/UDP sockets.
+
+6. DNS (Domain Name System)
+
+DNS translates domain names into IP addresses.
+
+* DNS resolver: Handles DNS queries and finds DNS information.
+* DNS query: Request for DNS information.
+* DNS response: Answer to a query.
+* DNS cache: Temporarily stores DNS information for reuse.
+* TTL (Time To Live): Determines how long cached DNS information remains valid.
+
+DNS records:
+
+* A record: IPv4 address.
+* AAAA record: IPv6 address.
+
+Important Commands
+
+Command	Purpose
+ip addr	Displays interfaces and IP addresses
+ip route	Displays routing table
+ss -tuln	Displays listening sockets
