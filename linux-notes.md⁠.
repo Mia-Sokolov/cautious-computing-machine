@@ -1248,3 +1248,73 @@ Command	Purpose
 ip addr	Displays interfaces and IP addresses
 ip route	Displays routing table
 ss -tuln	Displays listening sockets
+Lesson 14: Text Filtering
+
+1. GREP — Searching Text
+
+grep searches files for specific words or patterns and displays matching lines.
+
+* grep "Error" file.txt — searches for matching lines.
+* -i — ignores uppercase/lowercase differences.
+* -n — displays line numbers.
+* -v — displays lines that do not match.
+
+2. AWK — Extracting Information
+
+awk extracts specific fields (columns) from text.
+
+* $1 — first field.
+* $2 — second field.
+* $3 — third field.
+
+Examples:
+
+awk '{print $1}' people.txt
+awk '{print $2}' people.txt
+awk '{print $1, $3}' people.txt
+
+Combining grep and awk:
+
+grep "James" people.txt | awk '{print $2}'
+
+3. SED — Transforming Text
+
+sed searches for text and can replace words or delete lines.
+
+* s — substitute (replace).
+* g — replace every occurrence on each line.
+* -i — edit the original file.
+* d — delete a line.
+
+Examples:
+
+sed 's/offline/online/' file.txt
+sed 's/offline/online/g' file.txt
+sed -i 's/offline/online/g' file.txt
+sed '2d' file.txt
+sed -i '2d' file.txt
+
+Without -i, changes are displayed but the original file remains unchanged.
+
+4. Combining Commands with Pipes
+
+The pipe | passes the output of one command into another.
+
+Example:
+
+grep "ERROR" app.log | awk '{print $2}' | sed 's/Database/Storage/'
+
+* grep finds matching error lines.
+* awk extracts the second field.
+* sed replaces the specified word.
+
+5. Important Command Reminders
+
+Command	Purpose
+cat	Displays file contents
+ls	Lists files and folders
+pwd	Shows current directory
+grep	Searches text
+awk	Extracts fields
+sed	Transforms text
+|	Connects commands
